@@ -45,6 +45,11 @@ int main(int argc, char *argv[]) {
     for (int i = 0; i < n; i++)
         orig[i] = rand() % 1000000;
 
+    printf("\n");
+    printf("%-10s %8s %12s %14s %14s\n",
+           "algoritmo", "n", "tempo (ms)", "comparacoes", "trocas");
+    printf("-------------------------------------------------------------\n");
+
     int encontrou = 0;
     for (size_t k = 0; k < NUM_ALGS; k++) {
         if (alvo != NULL && strcmp(alvo, ALGS[k].nome) != 0)
@@ -59,8 +64,9 @@ int main(int argc, char *argv[]) {
         clock_t fim = clock();
 
         double ms = 1000.0 * (double)(fim - ini) / CLOCKS_PER_SEC;
-        printf("%-10s n=%d  tempo=%.3f ms  comparações=%lu  trocas=%lu\n",
+        printf("%-10s %8d %12.3f %14lu %14lu\n",
                ALGS[k].nome, n, ms, m.comparacoes, m.trocas);
+	printf("\n");
     }
 
     if (!encontrou)
