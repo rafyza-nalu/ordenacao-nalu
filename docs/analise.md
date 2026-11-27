@@ -12,3 +12,8 @@
 - As comparações ficaram abaixo de n(n-1)/2 = 12.497.500 porque a parada antecipada encerrou o algoritmo antes da última passada.
 
 (Os critérios de Selection, Insertion, Merge, Quick e Heap, a tabela-resumo e a comparação com a teoria entram nas etapas seguintes.)
+
+## Critério de contagem (Selection e Insertion)
+
+- Selection Sort: comparação = cada `v[j] < v[menor]`; troca = cada troca de dois elementos, feita só quando `menor != i`.
+- Insertion Sort: comparação = cada comparação entre a chave e um elemento do vetor; a coluna "trocas" conta movimentações, isto é, cada deslocamento `v[j + 1] = v[j]` vale 1. A cópia final da chave não é contada.
