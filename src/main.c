@@ -32,6 +32,17 @@ int main(int argc, char *argv[]) {
     }
     const char *alvo = (argc >= 3) ? argv[2] : NULL;
 
+    if (alvo != NULL) {
+        int existe = 0;
+        for (size_t k = 0; k < NUM_ALGS; k++)
+            if (strcmp(alvo, ALGS[k].nome) == 0)
+                existe = 1;
+        if (!existe) {
+            fprintf(stderr, "algoritmo desconhecido: %s\n", alvo);
+            return 1;
+        }
+    }
+
     int *orig = malloc((size_t)n * sizeof(int));
     int *v    = malloc((size_t)n * sizeof(int));
     if (orig == NULL || v == NULL) {
@@ -44,17 +55,15 @@ int main(int argc, char *argv[]) {
     srand(42);                         /* semente fixa: execuções reprodutíveis */
     for (int i = 0; i < n; i++)
         orig[i] = rand() % 1000000;
-
+    
     printf("\n");
     printf("%-10s %8s %12s %14s %14s\n",
            "algoritmo", "n", "tempo (ms)", "comparacoes", "trocas");
     printf("-------------------------------------------------------------\n");
 
-    int encontrou = 0;
     for (size_t k = 0; k < NUM_ALGS; k++) {
         if (alvo != NULL && strcmp(alvo, ALGS[k].nome) != 0)
             continue;
-        encontrou = 1;
 
         memcpy(v, orig, (size_t)n * sizeof(int));   /* cada algoritmo ordena uma cópia */
         Metricas m = {0, 0};
@@ -66,13 +75,10 @@ int main(int argc, char *argv[]) {
         double ms = 1000.0 * (double)(fim - ini) / CLOCKS_PER_SEC;
         printf("%-10s %8d %12.3f %14lu %14lu\n",
                ALGS[k].nome, n, ms, m.comparacoes, m.trocas);
-	printf("\n");
     }
-
-    if (!encontrou)
-        fprintf(stderr, "algoritmo desconhecido: %s\n", alvo);
+    printf("\n");
 
     free(orig);
     free(v);
-    return encontrou ? 0 : 1;
+    return 0;
 }
