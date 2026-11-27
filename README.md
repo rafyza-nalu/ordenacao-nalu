@@ -1,6 +1,6 @@
 # Ordenação em C
 
-**Autora:** Rafyza Nalu de Fatima Silva  · **Turma:** <turma> · **Disciplina:** Algoritmos e Estruturas de Dados
+**Autora:** Rafyza Nalu de Fatima Silva  · **Turma:** 2026.2 - T02 · **Disciplina:** Algoritmos e Estruturas de Dados I
 
 ## Sobre o projeto
 Implementação e análise experimental de seis algoritmos de ordenação (Bubble, Selection, Insertion, Merge, Quick e Heap) em C, com testes automatizados, cobertura de código, análise estática e profiling.
