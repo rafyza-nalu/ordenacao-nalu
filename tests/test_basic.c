@@ -88,6 +88,9 @@ int main(void) {
     testaAlgoritmo("selection", selectionSort);
     testaMetricas("selection", "{5,1,4,2,8}", selectionSort, base, 5, 10, 2);
     testaMetricas("selection", "ordenado", selectionSort, ordenado, 5, 10, 0);
+    testaAlgoritmo("insertion", insertionSort);
+    testaMetricas("insertion", "{5,1,4,2,8}", insertionSort, base, 5, 7, 4);
+    testaMetricas("insertion", "ordenado", insertionSort, ordenado, 5, 4, 0);
     /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
 
     printf("--------------------------------------------\n");
