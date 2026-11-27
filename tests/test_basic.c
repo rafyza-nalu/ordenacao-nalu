@@ -30,7 +30,7 @@ static void verifica(const char *alg, const char *caso, SortFn fn, const int ori
     fn(v, n, &m);
 
     int ok = estaOrdenado(v, n) && soma(v, n) == antes;
-    printf("%-7s  %-10s %s\n", ok ? "PASSOU" : "FALHOU", alg, caso);
+    printf("%-10s %-10s %s\n", ok ? "PASSOU" : "FALHOU", alg, caso);
     if (!ok) falhas++;
     free(v);
 }
@@ -64,9 +64,9 @@ static void testaMetricas(const char *alg, const char *caso, SortFn fn,
     fn(v, n, &m);
 
     int ok = (m.comparacoes == comp && m.trocas == mov);
-    printf("%-7s  %-10s métricas %s\n", ok ? "PASSOU" : "FALHOU", alg, caso);
+    printf("%-10s %-10s métricas %s\n", ok ? "PASSOU" : "FALHOU", alg, caso);
     if (!ok) {
-        printf("         esperado comp=%lu mov=%lu, obtido comp=%lu mov=%lu\n",
+        printf("                      esperado comp=%lu mov=%lu, obtido comp=%lu mov=%lu\n",
                comp, mov, m.comparacoes, m.trocas);
         falhas++;
     }
@@ -77,10 +77,17 @@ int main(void) {
     int base[]     = {5, 1, 4, 2, 8};
     int ordenado[] = {1, 2, 3, 4, 5};
 
+    printf("\n");
+    printf("-----------------  TESTES  -------------------\n");
+    printf("%-10s %-10s %s\n", "resultado", "algoritmo", "caso");
+    printf("--------------------------------------------\n");
+
     testaAlgoritmo("bubble", bubbleSort);
     testaMetricas("bubble", "{5,1,4,2,8}", bubbleSort, base, 5, 9, 4);
     testaMetricas("bubble", "ordenado", bubbleSort, ordenado, 5, 4, 0);
     /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
+
+    printf("--------------------------------------------\n");
 
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
