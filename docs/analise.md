@@ -29,3 +29,9 @@
 - Selection: comparações iguais a n(n-1)/2 e no máximo n-1 trocas.
 - As trocas do Bubble e as movimentações do Insertion coincidem, porque ambas igualam o número de inversões do vetor.
 - O Selection ficou mais lento que o Bubble (26,6 ms contra 20,1 ms) apesar de fazer muito menos trocas. Hipótese a investigar no benchmark: o padrão dos desvios (`if`) e o custo por comparação.
+
+## Critério de contagem (Merge Sort)
+
+- Comparação: cada `aux[j] < aux[i]`, feita só enquanto os dois lados da intercalação ainda têm elementos. Quando um lado acaba, o resto do outro é copiado sem comparar.
+- Movimentação: cada escrita em `v[k]` durante a intercalação. A cópia inicial para `aux` não é contada.
+- Para `{5,1,4,2,8}`: 8 comparações e 12 movimentações. Para `{1,2,3,4,5}`: 7 comparações e 12 movimentações.
