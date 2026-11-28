@@ -35,3 +35,15 @@
 - Comparação: cada `aux[j] < aux[i]`, feita só enquanto os dois lados da intercalação ainda têm elementos. Quando um lado acaba, o resto do outro é copiado sem comparar.
 - Movimentação: cada escrita em `v[k]` durante a intercalação. A cópia inicial para `aux` não é contada.
 - Para `{5,1,4,2,8}`: 8 comparações e 12 movimentações. Para `{1,2,3,4,5}`: 7 comparações e 12 movimentações.
+
+## Teste de dobrar n (Bubble Sort, entrada aleatória)
+
+| n | Comparações | Razão | Trocas | Razão | Tempo (ms) | Razão |
+|---|---|---|---|---|---|---|
+| 2000 | 1991979 | | 998299 | | 3.039 | |
+| 4000 | 7990619 | 4,01 | 4058648 | 4,07 | 12.187 | 4,01 |
+| 8000 | 31995405 | 4,00 | 16108990 | 3,97 | 41.638 | 3,42 |
+
+- As razões das comparações ficaram em 4,01 e 4,00: dobrar n quadruplica o trabalho, o que confirma o crescimento quadrático (O(n²)) previsto para o Bubble Sort.
+- A razão do tempo de 4000 para 8000 (3,42) ficou abaixo de 4. É uma única medição e tem ruído; o benchmark da Etapa 6 usa a média de 5 repetições.
+- As comparações ficaram um pouco abaixo de n(n-1)/2 porque a parada antecipada encerra o algoritmo antes da última passada.
