@@ -35,6 +35,25 @@ static void verifica(const char *alg, const char *caso, SortFn fn, const int ori
     free(v);
 }
 
+/* Vetores grandes: pegam erros que só aparecem com muitos elementos ou recursão profunda */
+static void testaGrandes(const char *nome, SortFn fn) {
+    int n = 10000;
+    int *g = malloc((size_t)n * sizeof(int));
+    if (g == NULL) { fprintf(stderr, "falta de memória\n"); exit(2); }
+
+    srand(1);
+    for (int i = 0; i < n; i++) g[i] = rand() % 5000;
+    verifica(nome, "grande aleat", fn, g, n);
+
+    for (int i = 0; i < n; i++) g[i] = i;
+    verifica(nome, "grande ord",   fn, g, n);
+
+    for (int i = 0; i < n; i++) g[i] = n - i;
+    verifica(nome, "grande inv",   fn, g, n);
+
+    free(g);
+}
+
 static void testaAlgoritmo(const char *nome, SortFn fn) {
     int aleatorio[]   = {5, 1, 4, 2, 8};
     int ordenado[]    = {1, 2, 3, 4, 5, 6};
@@ -51,6 +70,13 @@ static void testaAlgoritmo(const char *nome, SortFn fn) {
     verifica(nome, "negativos",  fn, negativos,  5);
     verifica(nome, "n=1",        fn, unico,      1);
     verifica(nome, "n=0",        fn, vazio,      0);
+
+    int dois_ord[] = {1, 2}, dois_inv[] = {2, 1}, iguais[] = {7, 7, 7, 7};
+    verifica(nome, "n=2 ord",    fn, dois_ord,   2);
+    verifica(nome, "n=2 inv",    fn, dois_inv,   2);
+    verifica(nome, "iguais",     fn, iguais,     4);
+
+    testaGrandes(nome, fn);
 }
 
 /* Confere as comparações e trocas/movimentações esperadas para um vetor conhecido */
