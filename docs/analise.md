@@ -47,3 +47,29 @@
 - As razões das comparações ficaram em 4,01 e 4,00: dobrar n quadruplica o trabalho, o que confirma o crescimento quadrático (O(n²)) previsto para o Bubble Sort.
 - A razão do tempo de 4000 para 8000 (3,42) ficou abaixo de 4. É uma única medição e tem ruído; o benchmark da Etapa 6 usa a média de 5 repetições.
 - As comparações ficaram um pouco abaixo de n(n-1)/2 porque a parada antecipada encerra o algoritmo antes da última passada.
+
+## Critério de contagem (Quick Sort)
+
+- Pivô: elemento do meio (`v[n / 2]`), para não degenerar em O(n²) com entrada ordenada ou invertida.
+- Comparação: cada avaliação de `v[i] < pivo` e de `v[j] > pivo`, inclusive a avaliação que interrompe o laço.
+- Troca: cada troca de dois elementos distintos (`i < j`); quando `i == j` não há troca e nada é contado.
+- Para `{5,1,4,2,8}`: 11 comparações e 2 trocas. Para `{1,2,3,4,5}`: 12 comparações e 0 trocas.
+
+## Comparação dos algoritmos (n = 50000, entrada aleatória, semente 42)
+
+| Algoritmo | Tempo (ms) | Comparações | Trocas / movimentações |
+|---|---|---|---|
+| bubble | 3123.827 | 1249971919 | 623377530 |
+| selection | 2550.653 | 1249975000 | 49990 |
+| insertion | 310.523 | 623427521 | 623377530 |
+| merge | 3.370 | 718360 | 784464 |
+| quick | 2.882 | 1037294 | 181607 |
+
+(O Heap Sort entra depois de implementado.)
+
+- Selection: 1249975000 é exatamente 50000 · 49999 / 2, e só 49990 trocas (o máximo seria 49999).
+- Bubble e Insertion têm o mesmo número de trocas/movimentações (623377530): ambos igualam o número de inversões do vetor, perto de n(n-1)/4. O Insertion faz cerca de metade das comparações do Bubble.
+- Merge e Quick são cerca de 900 a 1000 vezes mais rápidos que Bubble e Selection: milissegundos contra segundos. Em comparações, 1,25 bilhão contra 0,7 a 1 milhão.
+- Merge: 718360 comparações, perto de n log2 n (cerca de 780000).
+- Quick: 1037294 comparações, cerca de 1,33 n log2 n (a teoria dá cerca de 1,39 no caso médio) e 1,44 vezes as do Merge. Mesmo assim foi um pouco mais rápido que o Merge (2,88 contra 3,37 ms). Hipótese: faz muito menos escritas (181607 trocas contra 784464 movimentações) e não usa vetor auxiliar. É uma medição única; o benchmark confirma.
+- Resultado que mudou com o tamanho: com n = 5000 o Selection foi mais lento que o Bubble (26,6 contra 20,1 ms); com n = 50000 foi mais rápido (2550 contra 3124 ms). De n = 5000 para 50000 (10 vezes), o esperado em O(n²) é cerca de 100 vezes mais tempo: o Selection ficou em 95,7, o Insertion em 101,2 e o Bubble em 155,2, bem acima. Hipótese a investigar: previsão de desvios do `if` do Bubble e cache. A hipótese anterior (Selection mais lento por causa dos desvios) não se sustentou com n maior.
