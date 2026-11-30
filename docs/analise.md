@@ -73,3 +73,20 @@
 - Merge: 718360 comparações, perto de n log2 n (cerca de 780000).
 - Quick: 1037294 comparações, cerca de 1,33 n log2 n (a teoria dá cerca de 1,39 no caso médio) e 1,44 vezes as do Merge. Mesmo assim foi um pouco mais rápido que o Merge (2,88 contra 3,37 ms). Hipótese: faz muito menos escritas (181607 trocas contra 784464 movimentações) e não usa vetor auxiliar. É uma medição única; o benchmark confirma.
 - Resultado que mudou com o tamanho: com n = 5000 o Selection foi mais lento que o Bubble (26,6 contra 20,1 ms); com n = 50000 foi mais rápido (2550 contra 3124 ms). De n = 5000 para 50000 (10 vezes), o esperado em O(n²) é cerca de 100 vezes mais tempo: o Selection ficou em 95,7, o Insertion em 101,2 e o Bubble em 155,2, bem acima. Hipótese a investigar: previsão de desvios do `if` do Bubble e cache. A hipótese anterior (Selection mais lento por causa dos desvios) não se sustentou com n maior.
+
+## Critério de contagem (Heap Sort)
+
+- Comparação: cada `v[filho + 1] > v[filho]` (escolha do maior filho, quando o segundo filho existe) e cada `v[i] >= v[filho]` (decisão de descer).
+- Troca: cada troca de dois elementos, tanto na descida (sift-down) quanto na extração da raiz.
+- Para `{5,1,4,2,8}` e para `{1,2,3,4,5}`: 12 comparações e 10 trocas.
+
+## Heap Sort (n = 50000, entrada aleatória, semente 42)
+
+| Algoritmo | Tempo (ms) | Comparações | Trocas / movimentações |
+|---|---|---|---|
+| heap | 3.798 | 1409505 | 737386 |
+
+- O Heap faz cerca de 1,8 n log2 n comparações: perto de 2 vezes as do Merge (718360) e 1,36 vez as do Quick (1037294).
+- Faz 737386 trocas: cerca de 4 vezes as do Quick (181607) e um pouco menos que as movimentações do Merge (784464).
+- O tempo do Heap (3,798 ms) foi medido em outra execução que o do Merge (3,370 ms) e o do Quick (2,882 ms); a ordem Quick, Merge, Heap é só indicativa e será confirmada pela média de 5 repetições do benchmark.
+- O Heap Sort não aproveita entrada já ordenada: para `{1,2,3,4,5}` faz as mesmas 12 comparações e 10 trocas que para `{5,1,4,2,8}`. A comparação por tipo de entrada (aleatória, crescente, decrescente) vem do benchmark.
