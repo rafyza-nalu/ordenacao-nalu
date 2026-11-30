@@ -94,6 +94,9 @@ int main(void) {
     testaAlgoritmo("merge", mergeSort);
     testaMetricas("merge", "{5,1,4,2,8}", mergeSort, base, 5, 8, 12);
     testaMetricas("merge", "ordenado", mergeSort, ordenado, 5, 7, 12);
+    testaAlgoritmo("quick", quickSort);
+    testaMetricas("quick", "{5,1,4,2,8}", quickSort, base, 5, 11, 2);
+    testaMetricas("quick", "ordenado", quickSort, ordenado, 5, 12, 0);
     /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
 
     printf("--------------------------------------------\n");
