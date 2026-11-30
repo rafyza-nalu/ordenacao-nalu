@@ -1,0 +1,36 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+    27753:    3:void quickSort(int v[], int n, Metricas *m) {
+    27753:    4:    if (n <= 1)
+     7521:    5:        return;
+        -:    6:    /* pivô: elemento do meio, para não degenerar em O(n²) com entrada ordenada ou invertida */
+    20232:    7:    int pivo = v[n / 2];
+    20232:    8:    int i = 0, j = n - 1;
+    94935:    9:    while (i <= j) {
+    54471:   10:        m->comparacoes++;
+   213224:   11:        while (v[i] < pivo) {
+   158753:   12:            i++;
+   158753:   13:            m->comparacoes++;
+        -:   14:        }
+    54471:   15:        m->comparacoes++;
+   205593:   16:        while (v[j] > pivo) {
+   151122:   17:            j--;
+   151122:   18:            m->comparacoes++;
+        -:   19:        }
+    54471:   20:        if (i <= j) {
+    52465:   21:            if (i < j) {
+    38176:   22:                int aux = v[i];
+    38176:   23:                v[i] = v[j];
+    38176:   24:                v[j] = aux;
+    38176:   25:                m->trocas++;
+        -:   26:            }
+    52465:   27:            i++;
+    52465:   28:            j--;
+        -:   29:        }
+        -:   30:    }
+    20232:   31:    if (j > 0)
+    11993:   32:        quickSort(v, j + 1, m);
+    20232:   33:    if (i < n)
+    15745:   34:        quickSort(v + i, n - i, m);
+        -:   35:}

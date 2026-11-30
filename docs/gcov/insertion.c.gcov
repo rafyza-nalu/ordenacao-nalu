@@ -1,0 +1,22 @@
+        -:    0:Source:src/basicos/insertion.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+       15:    3:void insertionSort(int v[], int n, Metricas *m) {
+    30049:    4:    for (int i = 1; i < n; i++) {
+    30034:    5:        int chave = v[i];  // Elemento a ser inserido
+    30034:    6:        int j = i - 1;
+        -:    7:
+        -:    8:        // Desloca elementos maiores que 'chave' para a direita
+ 75188947:    9:        while (j >= 0) {
+ 75178933:   10:            m->comparacoes++;
+ 75178933:   11:            if (v[j] <= chave)
+    20020:   12:                break;
+ 75158913:   13:            v[j + 1] = v[j];  // Deslocamento
+ 75158913:   14:            m->trocas++;
+ 75158913:   15:            j--;
+        -:   16:        }
+        -:   17:
+        -:   18:        // Insere 'chave' na posição correta
+    30034:   19:        v[j + 1] = chave;
+        -:   20:    }
+       15:   21:}

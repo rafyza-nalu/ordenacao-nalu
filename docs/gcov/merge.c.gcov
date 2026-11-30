@@ -1,0 +1,44 @@
+        -:    0:Source:src/avancados/merge.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:#include <stdlib.h>
+        -:    3:
+    30034:    4:static void intercala(int v[], int aux[], int esq, int meio, int dir, Metricas *m) {
+   430994:    5:    for (int k = esq; k <= dir; k++)
+   400960:    6:        aux[k] = v[k];
+        -:    7:
+    30034:    8:    int i = esq;
+    30034:    9:    int j = meio + 1;
+   430994:   10:    for (int k = esq; k <= dir; k++) {
+   400960:   11:        if (i > meio) {
+    70160:   12:            v[k] = aux[j++];
+   330800:   13:        } else if (j > dir) {
+    76718:   14:            v[k] = aux[i++];
+        -:   15:        } else {
+   254082:   16:            m->comparacoes++;
+   254082:   17:            if (aux[j] < aux[i])
+   123713:   18:                v[k] = aux[j++];
+        -:   19:            else
+   130369:   20:                v[k] = aux[i++];
+        -:   21:        }
+   400960:   22:        m->trocas++;
+        -:   23:    }
+    30034:   24:}
+        -:   25:
+    60081:   26:static void ordena(int v[], int aux[], int esq, int dir, Metricas *m) {
+    60081:   27:    if (esq >= dir)
+    30047:   28:        return;
+    30034:   29:    int meio = esq + (dir - esq) / 2;
+    30034:   30:    ordena(v, aux, esq, meio, m);
+    30034:   31:    ordena(v, aux, meio + 1, dir, m);
+    30034:   32:    intercala(v, aux, esq, meio, dir, m);
+        -:   33:}
+        -:   34:
+       15:   35:void mergeSort(int v[], int n, Metricas *m) {
+       15:   36:    if (n < 2)
+        2:   37:        return;
+       13:   38:    int *aux = malloc((size_t)n * sizeof(int));
+       13:   39:    if (aux == NULL)
+    #####:   40:        return;
+       13:   41:    ordena(v, aux, 0, n - 1, m);
+       13:   42:    free(aux);
+        -:   43:}

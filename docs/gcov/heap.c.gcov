@@ -1,0 +1,33 @@
+        -:    0:Source:src/avancados/heap.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+    45055:    3:static void desce(int v[], int n, int i, Metricas *m) {
+   387886:    4:    while (2 * i + 1 < n) {
+   353386:    5:        int filho = 2 * i + 1;
+   353386:    6:        if (filho + 1 < n) {
+   353192:    7:            m->comparacoes++;
+   353192:    8:            if (v[filho + 1] > v[filho])
+   168027:    9:                filho++;
+        -:   10:        }
+   353386:   11:        m->comparacoes++;
+   353386:   12:        if (v[i] >= v[filho])
+    10555:   13:            break;
+   342831:   14:        int aux = v[i];
+   342831:   15:        v[i] = v[filho];
+   342831:   16:        v[filho] = aux;
+   342831:   17:        m->trocas++;
+   342831:   18:        i = filho;
+        -:   19:    }
+    45055:   20:}
+        -:   21:
+       15:   22:void heapSort(int v[], int n, Metricas *m) {
+    15036:   23:    for (int i = n / 2 - 1; i >= 0; i--)
+    15021:   24:        desce(v, n, i, m);
+    30049:   25:    for (int fim = n - 1; fim > 0; fim--) {
+    30034:   26:        int aux = v[0];
+    30034:   27:        v[0] = v[fim];
+    30034:   28:        v[fim] = aux;
+    30034:   29:        m->trocas++;
+    30034:   30:        desce(v, fim, 0, m);
+        -:   31:    }
+       15:   32:}

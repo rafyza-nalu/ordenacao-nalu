@@ -1,0 +1,24 @@
+        -:    0:Source:src/basicos/selection.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+       15:    3:void selectionSort(int v[], int n, Metricas *m) {
+    30049:    4:    for (int i = 0; i < n - 1; i++) {
+        -:    5:        // Encontra o índice do menor elemento na parte não ordenada
+    30034:    6:        int menor = i;
+        -:    7:
+150015133:    8:        for (int j = i + 1; j < n; j++) {
+149985099:    9:            m->comparacoes++;
+149985099:   10:            if (v[j] < v[menor]) {
+ 25074895:   11:                menor = j;
+        -:   12:            }
+        -:   13:        }
+        -:   14:
+        -:   15:        // Troca apenas se necessário (evita troca consigo mesmo)
+    30034:   16:        if (menor != i) {
+    15004:   17:            int aux = v[i];
+    15004:   18:            v[i] = v[menor];
+    15004:   19:            v[menor] = aux;
+    15004:   20:            m->trocas++;
+        -:   21:        }
+        -:   22:    }
+       15:   23:}
