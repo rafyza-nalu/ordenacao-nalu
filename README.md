@@ -95,7 +95,7 @@ Foram feitas uma média de 5 repetições, com entradas aleatórias, usando n = 
 
 ## Vídeo
 
-[PREENCHER: link do vídeo no YouTube, depois de gravar]
+Link do vídeo do Youtube: https://youtu.be/5JIAiNtCB0M
 
 ## Warnings
 
